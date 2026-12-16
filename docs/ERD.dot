@@ -1,0 +1,22 @@
+digraph ERD {
+ graph [rankdir=LR, bgcolor="#f6f4ee", pad="0.35", nodesep="0.42", ranksep="0.7", labelloc="t", label="CampusBookstore — Entity Relationship Diagram", fontname="Arial Bold", fontsize=25];
+ node [shape=plain, fontname="Arial", fontsize=12];
+ edge [fontname="Arial", fontsize=11, color="#416b69", penwidth=1.8, arrowsize=0.75];
+ category [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="8" COLOR="#bdc7c6" BGCOLOR="white"><TR><TD BGCOLOR="#172f42"><FONT COLOR="white"><B>category</B></FONT></TD></TR><TR><TD ALIGN="LEFT"><B>PK</B> id · bigint</TD></TR><TR><TD ALIGN="LEFT">name · text (unique)</TD></TR></TABLE>>];
+ product [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="8" COLOR="#bdc7c6" BGCOLOR="white"><TR><TD BGCOLOR="#172f42"><FONT COLOR="white"><B>product</B></FONT></TD></TR><TR><TD ALIGN="LEFT"><B>PK</B> id · bigint</TD></TR><TR><TD ALIGN="LEFT"><B>FK</B> category_id · bigint</TD></TR><TR><TD ALIGN="LEFT">name · text</TD></TR><TR><TD ALIGN="LEFT">description · text</TD></TR><TR><TD ALIGN="LEFT">price · numeric</TD></TR><TR><TD ALIGN="LEFT">stock · integer</TD></TR><TR><TD ALIGN="LEFT">image · text</TD></TR></TABLE>>];
+ auth [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="8" COLOR="#bdc7c6" BGCOLOR="white"><TR><TD BGCOLOR="#416b69"><FONT COLOR="white"><B>auth.users</B></FONT></TD></TR><TR><TD ALIGN="LEFT"><B>PK</B> id · uuid</TD></TR><TR><TD ALIGN="LEFT">Supabase Auth (managed)</TD></TR></TABLE>>];
+ customers [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="8" COLOR="#bdc7c6" BGCOLOR="white"><TR><TD BGCOLOR="#172f42"><FONT COLOR="white"><B>customers</B></FONT></TD></TR><TR><TD ALIGN="LEFT"><B>PK, FK</B> id · uuid</TD></TR><TR><TD ALIGN="LEFT">full_name · text</TD></TR><TR><TD ALIGN="LEFT">created_at · timestamptz</TD></TR></TABLE>>];
+ orders [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="8" COLOR="#bdc7c6" BGCOLOR="white"><TR><TD BGCOLOR="#172f42"><FONT COLOR="white"><B>orders</B></FONT></TD></TR><TR><TD ALIGN="LEFT"><B>PK</B> id · bigint</TD></TR><TR><TD ALIGN="LEFT"><B>FK</B> customer_id · uuid</TD></TR><TR><TD ALIGN="LEFT">full_name · text</TD></TR><TR><TD ALIGN="LEFT">delivery_address · text</TD></TR><TR><TD ALIGN="LEFT">total · numeric</TD></TR><TR><TD ALIGN="LEFT">status · text</TD></TR><TR><TD ALIGN="LEFT">created_at · timestamptz</TD></TR></TABLE>>];
+ items [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="8" COLOR="#bdc7c6" BGCOLOR="white"><TR><TD BGCOLOR="#172f42"><FONT COLOR="white"><B>order_items</B></FONT></TD></TR><TR><TD ALIGN="LEFT"><B>PK</B> id · bigint</TD></TR><TR><TD ALIGN="LEFT"><B>FK</B> order_id · bigint</TD></TR><TR><TD ALIGN="LEFT"><B>FK</B> product_id · bigint</TD></TR><TR><TD ALIGN="LEFT">quantity · integer</TD></TR><TR><TD ALIGN="LEFT">unit_price · numeric</TD></TR></TABLE>>];
+ favorites [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="8" COLOR="#bdc7c6" BGCOLOR="white"><TR><TD BGCOLOR="#172f42"><FONT COLOR="white"><B>favorites</B></FONT></TD></TR><TR><TD ALIGN="LEFT"><B>PK, FK</B> customer_id · uuid</TD></TR><TR><TD ALIGN="LEFT"><B>PK, FK</B> product_id · bigint</TD></TR></TABLE>>];
+ category -> product [label="1 to many"];
+ auth -> customers [label="1 to 1"];
+ customers -> orders [label="1 to many"];
+ orders -> items [label="1 to many"];
+ product -> items [label="1 to many"];
+ customers -> favorites [label="1 to many"];
+ product -> favorites [label="1 to many"];
+ {rank=same; category;auth}
+ {rank=same; product;customers}
+ {rank=same; orders;favorites}
+}

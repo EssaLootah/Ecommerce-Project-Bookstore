@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Register | CampusBookstore</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header id="header"></header>
+<main>
+<div id="status" class="notice" role="status" aria-live="polite" hidden></div>
+<section class="section form-page"><div class="form-card panel"><p class="eyebrow">YOUR ACCOUNT</p><h1>Create an account</h1><p class="muted">Register to save products and place orders.</p><form id="auth-form"><label for="full-name">Full name</label><input id="full-name" required maxlength="100" autocomplete="name"><label for="email">Email</label><input id="email" type="email" required autocomplete="email"><label for="password">Password (at least 8 characters)</label><input id="password" type="password" required minlength="8" autocomplete="new-password"><button class="button" type="submit">Register</button></form><p>Already registered? <a href="login.html">Sign in</a></p></div></section>
+</main>
+<footer id="footer"></footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/config.js"></script>
+<script src="js/app.js"></script>
+<script src="js/auth.js"></script>
+
+<script>initAuth();</script>
+</body>
+</html>

@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My account | CampusBookstore</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header id="header"></header>
+<main>
+<div id="status" class="notice" role="status" aria-live="polite" hidden></div>
+<section class="section"><div class="section-head"><div class="page-heading"><p class="eyebrow">YOUR ACCOUNT</p><h1>My account</h1></div><button class="button secondary" id="sign-out" hidden>Sign out</button></div><div id="account-area" hidden><div class="account-grid"><section class="panel"><h2>My profile</h2><p id="user-email" class="muted"></p><form id="profile-form"><label for="profile-name">Full name</label><input id="profile-name" required maxlength="100"><button class="button" type="submit">Update profile</button></form></section><section class="panel"><h2>My orders</h2><div id="order-list"></div></section></div><section class="panel saved"><h2>Saved products</h2><div id="saved-list"></div></section></div></section>
+</main>
+<footer id="footer"></footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/config.js"></script>
+<script src="js/app.js"></script>
+<script src="js/auth.js"></script>
+
+<script>initAccount();</script>
+</body>
+</html>
